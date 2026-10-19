@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fda4af" />
+      <stop offset="60%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#be123c" />
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#fff1f2" />
+  <g transform="translate(32, 33) scale(0.95)" filter="url(#glow)">
+    <!-- Petals -->
+    <path d="M0 -22 C8 -14, 16 -4, 12 8 C8 20, -8 20, -12 8 C-16 -4, -8 -14, 0 -22 Z" fill="url(#bloom)" opacity="0.9" />
+    <path d="M-18 -10 C-10 -16, 2 -12, 10 -4 C18 4, 10 16, 0 16 C-10 16, -26 -4, -18 -10 Z" fill="#fb7185" opacity="0.8" />
+    <path d="M18 -10 C26 -4, 10 16, 0 16 C-10 16, -18 4, -10 -4 C-2 -12, 10 -16, 18 -10 Z" fill="#f43f5e" opacity="0.8" />
+    <!-- Center bud -->
+    <circle cx="0" cy="0" r="7" fill="#ffe4e6" />
+    <circle cx="0" cy="0" r="4" fill="#fbbf24" />
+    <!-- Heart spark -->
+    <path d="M0 -3 C1 -5, 3.5 -5, 4.5 -3.5 C5.5 -2, 4 -0.5, 0 3 C-4 -0.5, -5.5 -2, -4.5 -3.5 C-3.5 -5, -1 -5, 0 -3 Z" fill="#e11d48" />
+  </g>
+</svg>
