@@ -1,17 +1,22 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { backgroundAudio } from '../utils/audioSynth';
 
 export const MusicToggle = ({ className = '' }) => {
   const [isPlaying, setIsPlaying] = useState(() => backgroundAudio.isPlaying());
 
+  useEffect(() => {
+    const unsubscribe = backgroundAudio.subscribe((state) => {
+      setIsPlaying(state);
+    });
+    return unsubscribe;
+  }, []);
+
   const handleToggle = async () => {
     if (isPlaying) {
       backgroundAudio.pause();
-      setIsPlaying(false);
     } else {
-      const success = await backgroundAudio.play();
-      setIsPlaying(success);
+      await backgroundAudio.play();
     }
   };
 

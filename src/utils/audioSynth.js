@@ -8,24 +8,60 @@ class BackgroundAudioManager {
     this.timerId = null;
     this.isExternalAudio = false;
 
+    this.listeners = new Set();
+
     if (typeof window !== 'undefined') {
       this.initAudioElement();
+      this.setupAutoPlayOnInteraction();
     }
+  }
+
+  subscribe(listener) {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  notify() {
+    const state = this.isPlaying();
+    this.listeners.forEach((fn) => fn(state));
+  }
+
+  setupAutoPlayOnInteraction() {
+    // Attempt immediate playback
+    this.play().catch(() => {});
+
+    // Browser autoplay policy requires user interaction; listen to first click/touch
+    const startAudioOnce = async () => {
+      if (!this.isPlaying()) {
+        await this.play();
+      }
+      window.removeEventListener('click', startAudioOnce);
+      window.removeEventListener('touchstart', startAudioOnce);
+      window.removeEventListener('keydown', startAudioOnce);
+    };
+
+    window.addEventListener('click', startAudioOnce, { once: true });
+    window.addEventListener('touchstart', startAudioOnce, { once: true });
+    window.addEventListener('keydown', startAudioOnce, { once: true });
   }
 
   initAudioElement() {
     this.audioElement = new Audio();
     this.audioElement.src = '/audio/bgm.mp3';
     this.audioElement.loop = true;
-    this.audioElement.preload = 'none';
+    this.audioElement.preload = 'auto';
 
     this.audioElement.addEventListener('error', () => {
       this.isExternalAudio = false;
+      this.notify();
     });
 
     this.audioElement.addEventListener('canplaythrough', () => {
       this.isExternalAudio = true;
     });
+
+    this.audioElement.addEventListener('play', () => this.notify());
+    this.audioElement.addEventListener('pause', () => this.notify());
   }
 
   async play() {
@@ -35,6 +71,7 @@ class BackgroundAudioManager {
         try {
           await this.audioElement.play();
           this.isExternalAudio = true;
+          this.notify();
           return true;
         } catch {
           // Autoplay blocked or file 404, fallback to Web Audio Synth
@@ -43,9 +80,11 @@ class BackgroundAudioManager {
 
       // 2. Fallback to gentle Web Audio ambient music
       this.startSyntheticMelody();
+      this.notify();
       return true;
     } catch (e) {
       console.warn('Audio play error:', e);
+      this.notify();
       return false;
     }
   }
@@ -55,6 +94,7 @@ class BackgroundAudioManager {
       this.audioElement.pause();
     }
     this.stopSyntheticMelody();
+    this.notify();
   }
 
   isPlaying() {
