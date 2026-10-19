@@ -4,7 +4,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Heart,
-  Home,
   MessageCircle,
   PhoneCall,
   Sparkles,
@@ -78,14 +77,14 @@ export const MomExperience = ({ onGoHome }) => {
 
       {/* Floating Top Nav */}
       <header className="relative z-30 w-full max-w-4xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between">
-        <button
-          type="button"
-          onClick={onGoHome}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/90 border border-rose-200 shadow-sm text-xs sm:text-sm font-semibold text-rose-800 hover:bg-white active:scale-95 transition-all"
-        >
-          <Home className="h-4 w-4 text-rose-600" />
-          <span>Trang chủ</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <div className="h-9 w-9 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-white shadow-md shadow-rose-200">
+            <Heart className="h-4 w-4 fill-white" />
+          </div>
+          <span className="text-xs sm:text-sm font-bold text-rose-900 tracking-tight">
+            20/10 – Dành Tặng Mẹ Yêu
+          </span>
+        </div>
 
         {/* Scene progress dots (Scene 2+) */}
         {currentScene > 1 && (
