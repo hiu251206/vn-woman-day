@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Camera, Sparkles, RotateCw, Heart } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Camera, Sparkles, RotateCw, Heart, Download } from 'lucide-react';
 
 export const PhotoStack = ({
   photos = [],
@@ -122,6 +122,26 @@ export const PhotoStack = ({
                 <p className="font-handwriting text-xl sm:text-2xl text-gray-800 leading-relaxed mt-4 whitespace-pre-line">
                   "{currentPhoto.kyNiem || currentPhoto.caption || 'Kỷ niệm sẽ mãi được khắc ghi trong tim con.'}"
                 </p>
+
+                {/* Download button – only on the last photo */}
+                {currentIndex === photos.length - 1 && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      const link = document.createElement('a');
+                      link.href = currentPhoto.src;
+                      link.download = currentPhoto.src.split('/').pop() || 'photo.jpg';
+                      document.body.appendChild(link);
+                      link.click();
+                      document.body.removeChild(link);
+                    }}
+                    className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white text-sm font-semibold shadow-lg shadow-rose-200 hover:shadow-rose-300 active:scale-95 transition-all"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Lưu ảnh về máy</span>
+                  </button>
+                )}
               </div>
 
               <div className="text-[11px] text-gray-400 italic">
